@@ -1,0 +1,162 @@
+/* Menu nahoře, galerie a dialog s fotkou */
+
+html {
+  scroll-behavior: smooth;
+  /* aby nadpis sekce po kliknutí v menu nezajel pod lištu */
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Lišta s menu, která při posouvání zůstává u horního okraje */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -10px 1.5rem;
+  padding: 0.5rem 10px;
+  background: #fff;
+  border-bottom: 3px solid gold;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  background: #f6f6f6;
+  color: #222;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: gold;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+.zvyrazneni {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.galerie {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.6rem;
+}
+
+.galerie a {
+  display: block;
+}
+
+.galerie img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.galerie a:hover img,
+.galerie a:focus-visible img {
+  opacity: 0.85;
+}
+
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95vh;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 95vw;
+  max-height: 90vh;
+  cursor: zoom-out;
+}
+
+.lightbox form {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
+.zavrit {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Mobil: menší položky menu roztažené přes celou šířku; na hodně úzkém displeji se zalomí */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  nav {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  nav ul {
+    gap: 0.25rem;
+  }
+
+  nav li {
+    flex: 1 1 auto;
+  }
+
+  nav a {
+    padding: 0.45rem 0.3rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .galerie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galerie img {
+    height: 140px;
+  }
+}
+
+/* Hodně úzký displej (pod 360 px): menu má dva řádky */
+@media (max-width: 359px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+}
