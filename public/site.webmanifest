@@ -1,1 +1,12 @@
-{"short_name":"","name":"","icons":[{"src":"icon.878d0521.png","type":"image/png","sizes":"192x192"}],"start_url":"/?utm_source=homescreen","background_color":"#fafafa","theme_color":"#fafafa"}
+{
+  "name": "Pěstitelská pálenice Krpec",
+  "short_name": "Pálenice Krpec",
+  "icons": [
+    { "src": "/ikona-180.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ],
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#faf7f1",
+  "theme_color": "#1f4d2c"
+}
